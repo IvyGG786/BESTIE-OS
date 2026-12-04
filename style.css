@@ -1,0 +1,506 @@
+
+:root {
+    --background: #160f14;
+    --bordeaux: #692b40;
+    --rose: #ce8798;
+    --champagne: #efd5bd;
+    --text: #f5e7e1;
+    --muted: #bca3a9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100dvh;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--text);
+
+    background:
+        radial-gradient(
+            ellipse at top right,
+            #512333 0%,
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at bottom left,
+            #3d1929 0%,
+            transparent 45%
+        ),
+        linear-gradient(
+            145deg,
+            #211318,
+            #100d12
+        );
+
+    background-attachment: fixed;
+}
+
+.app {
+    width: 100%;
+    max-width: 550px;
+    margin: auto;
+    padding: 28px 22px;
+    text-align: center;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.languages {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--text);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.lang {
+    padding: 9px 23px;
+    background: transparent;
+    border: 1px solid #ffffff25;
+    border-radius: 12px;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.lang.active {
+    border-color: var(--rose);
+    background: #692b4035;
+    box-shadow: 0 0 15px #ce879820;
+}
+
+#settings-button {
+    position: absolute;
+    right: 0;
+    background: #ffffff08;
+    border: 1px solid #ffffff25;
+    border-radius: 12px;
+    font-size: 23px;
+    width: 42px;
+    height: 42px;
+}
+
+.logo-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.logo {
+    width: 220px;
+    max-width: 75%;
+    height: auto;
+    object-fit: contain;
+    animation: floating 5s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+h1 {
+    font-size: clamp(25px, 6vw, 35px);
+    font-weight: normal;
+    color: var(--champagne);
+    margin: 15px 0;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+    line-height: 1.8;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+}
+
+.message-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-height: 240px;
+    padding: 30px 24px;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff0b,
+        #ce87980b
+    );
+
+    border: 1px solid #ce879855;
+    border-radius: 25px;
+
+    box-shadow:
+        0 15px 45px #00000035,
+        inset 0 0 25px #ce879808;
+
+    backdrop-filter: blur(15px);
+}
+
+.decoration {
+    color: var(--champagne);
+    letter-spacing: 5px;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+#message {
+    font-size: 21px;
+    line-height: 1.7;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.main-button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 17px 20px;
+
+    background: linear-gradient(
+        135deg,
+        #74374c,
+        #48202e
+    );
+
+    border: 1px solid #ce879880;
+    border-radius: 18px;
+    font-size: 17px;
+
+    box-shadow: 0 8px 25px #00000025;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.main-button:hover {
+    box-shadow: 0 0 25px #ce879830;
+}
+
+.main-button:active {
+    transform: scale(0.97);
+}
+
+footer {
+    margin-top: 45px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+    line-height: 1.8;
+}
+
+.footer-decoration {
+    font-size: 28px;
+    color: var(--champagne);
+    margin-bottom: 15px;
+}
+
+dialog {
+    width: calc(100% - 35px);
+    max-width: 420px;
+    padding: 25px;
+    border: 1px solid #ce879855;
+    border-radius: 22px;
+    background: #291a23;
+    color: var(--text);
+    box-shadow: 0 15px 70px #00000080;
+}
+
+dialog::backdrop {
+    background: #00000099;
+    backdrop-filter: blur(5px);
+}
+
+.settings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.settings-header h2 {
+    color: var(--champagne);
+    font-weight: normal;
+}
+
+#close-settings {
+    border: none;
+    background: transparent;
+    font-size: 28px;
+}
+
+dialog label {
+    display: block;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+dialog input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ce879855;
+    border-radius: 10px;
+    background: #ffffff08;
+    color: var(--text);
+    color-scheme: dark;
+    font-size: 16px;
+}
+
+.privacy {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 25px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .logo {
+        animation: none;
+    }
+
+    button {
+        transition: none;
+    }
+}
+
+/* Mood selector */
+
+.mood-section {
+    margin: 25px 0;
+}
+
+#mood-title {
+    color: var(--champagne);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.mood-buttons {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.mood {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-width: 0;
+    padding: 12px 3px;
+
+    background: #ffffff06;
+    border: 1px solid #ce879825;
+    border-radius: 15px;
+
+    transition: all 0.25s ease;
+}
+
+.mood span {
+    font-size: 25px;
+}
+
+.mood small {
+    font-size: 10px;
+    color: var(--champagne);
+}
+
+.mood:hover {
+    background: #ce879820;
+    transform: translateY(-3px);
+}
+
+.mood.active {
+    background: #692b4060;
+    border-color: var(--rose);
+    box-shadow: 0 0 15px #ce879830;
+}
+
+/* Quran message */
+
+#quran-card {
+    border-top: 1px solid #ce879855;
+    margin-top: 25px;
+    padding-top: 20px;
+}
+
+#quran-card[hidden] {
+    display: none !important;
+}
+
+.quran-symbol {
+    color: var(--champagne);
+    font-size: 35px;
+}
+
+#quran-verse {
+    color: var(--champagne);
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+#quran-reference {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+    line-height: 1.6;
+}
+
+
+/* Language switch */
+
+.language-switch {
+    display: flex;
+    gap: 6px;
+    padding: 5px;
+    background: #ffffff05;
+    border: 1px solid #d6b49b30;
+    border-radius: 30px;
+}
+
+.lang-btn {
+    appearance: none;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 25px;
+    color: #d9bfae;
+    padding: 9px 18px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.lang-btn.active {
+    background: #71394c;
+    border-color: #b98596;
+    color: #fff0df;
+}
+
+.lang-btn:hover {
+    background: #71394c80;
+}
+
+
+/* Next message button */
+
+#next-message {
+    appearance: none;
+    display: block;
+    width: 100%;
+    margin-top: 30px;
+    padding: 17px 20px;
+    border: 1px solid #b98596;
+    border-radius: 16px;
+    background: linear-gradient(
+        135deg,
+        #71394c,
+        #482333
+    );
+    color: #f5dfce;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 5px 25px #71394c30;
+    transition: all 0.3s ease;
+}
+
+#next-message:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 30px #b9859640;
+}
+
+#next-message:active {
+    transform: scale(0.98);
+}
+
+
+/* Elegant Quran card */
+
+#quran-card {
+    margin-top: 30px;
+    padding: 30px 18px;
+    background: linear-gradient(
+        145deg,
+        #d6b49b08,
+        #d6b49b02
+    );
+    border: 1px solid #d6b49b35;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.quran-symbol {
+    color: #d6b49b;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+#quran-arabic {
+    font-family: "Noto Naskh Arabic", serif;
+    font-size: 30px;
+    line-height: 2;
+    color: #efd5bd;
+    margin: 20px 0;
+    direction: rtl;
+}
+
+#quran-verse {
+    font-size: 19px;
+    font-style: italic;
+    color: #efd5bd;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+#quran-reference {
+    display: block;
+    color: #c6a48c;
+    font-size: 12px;
+    letter-spacing: 1px;
+    line-height: 1.8;
+}
+
+#quran-card[hidden] {
+    display: none !important;
+}
+
+/* Clean Quran Card */
+
+#quran-meaning-label,
+#quran-signature {
+    display: none !important;
+}
+
+#quran-verse {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+#quran-reference {
+    margin-bottom: 0;
+}

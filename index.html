@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#291820">
+
+    <title>BESTIE.OS ♡</title>
+
+    <link rel="stylesheet" href="style.css?v=2">
+
+    <script src="script.js?v=2" defer></script>
+</head>
+
+<body>
+
+    <main class="app">
+
+        <!-- Header -->
+        <header class="topbar">
+
+            <div class="language-switch">
+                <button class="lang-btn active" data-lang="de">
+                    DE
+                </button>
+
+                <button class="lang-btn" data-lang="en">
+                    EN
+                </button>
+            </div>
+
+            <button id="settings-button"
+                    class="settings-button"
+                    aria-label="Settings">
+                ⚙
+            </button>
+
+        </header>
+
+
+        <!-- Logo -->
+        <div class="logo-container">
+
+            <img src="assets/logo.png"
+                 alt="BESTIE.OS"
+                 class="logo">
+
+        </div>
+
+
+        <!-- Begrüßung -->
+        <section class="welcome">
+
+            <h1 id="greeting">
+                Hey, Mamacita!
+            </h1>
+
+            <p id="subtitle">
+                A little love from your bestie.
+            </p>
+
+        </section>
+
+
+        <!-- Stimmungsbarometer -->
+        <section class="mood-section">
+
+            <p id="mood-title">
+                Wie fühlst du dich heute?
+            </p>
+
+            <div class="mood-buttons">
+
+                <button type="button"
+                        class="mood"
+                        data-mood="happy"
+                        aria-pressed="false">
+                    <span>😍</span>
+                    <small>Fantastisch</small>
+                </button>
+
+                <button type="button"
+                        class="mood"
+                        data-mood="good"
+                        aria-pressed="false">
+                    <span>😊</span>
+                    <small>Gut</small>
+                </button>
+
+                <button type="button"
+                        class="mood"
+                        data-mood="neutral"
+                        aria-pressed="false">
+                    <span>😐</span>
+                    <small>Okay</small>
+                </button>
+
+                <button type="button"
+                        class="mood"
+                        data-mood="sad"
+                        aria-pressed="false">
+                    <span>😔</span>
+                    <small>Traurig</small>
+                </button>
+
+                <button type="button"
+                        class="mood"
+                        data-mood="stressed"
+                        aria-pressed="false">
+                    <span>😩</span>
+                    <small>Gestresst</small>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Nachrichtenkarte -->
+        <div class="message-card">
+
+            <div class="decoration">
+                ─── ♡ ───
+            </div>
+
+            <span id="message-number"></span>
+
+            <p id="message" aria-live="polite">
+                Loading some love...
+            </p>
+
+
+            <!-- Koranverse bei Traurigkeit oder Stress -->
+            <div id="quran-card"
+                 aria-live="polite"
+                 hidden>
+
+                <div class="quran-symbol">
+                    ☾
+                </div>
+
+                <p id="quran-verse"></p>
+
+                <small id="quran-reference"></small>
+
+            </div>
+
+
+            <!-- Nächste Nachricht -->
+            <button type="button" id="next-message">
+                More love ♡
+            </button>
+
+        </div>
+
+
+        <!-- Footer -->
+        <footer class="footer">
+
+            <p>
+                Designed &amp; programmed by your Bestie.
+            </p>
+
+            <small>
+                BESTIE.OS · Made with love ♡
+            </small>
+
+        </footer>
+
+    </main>
+
+
+    <!-- Einstellungen -->
+    <dialog id="settings" class="settings-dialog">
+
+        <div class="settings-header">
+
+            <h2 id="settings-title">
+                Einstellungen
+            </h2>
+
+            <button type="button"
+                    id="close-settings"
+                    aria-label="Schließen">
+                ✕
+            </button>
+
+        </div>
+
+        <p id="settings-info">
+            Hier kannst du besondere Daten hinterlegen,
+            damit BESTIE.OS dich an diesen Tagen
+            mit persönlichen Nachrichten überrascht.
+        </p>
+
+
+        <!-- Voraussichtlicher Geburtstermin -->
+        <div class="setting-field">
+
+            <label for="due-date" id="due-date-label">
+                Voraussichtlicher Geburtstermin
+            </label>
+
+            <input type="date" id="due-date">
+
+        </div>
+
+
+        <!-- Tatsächliches Geburtsdatum -->
+        <div class="setting-field">
+
+            <label for="birth-date" id="birth-date-label">
+                Geburtstag deines kleinen Prinzen
+            </label>
+
+            <input type="date" id="birth-date">
+
+        </div>
+
+
+        <!-- Datenschutz -->
+        <p id="privacy">
+            ♡ Deine Daten bleiben ausschließlich
+            auf diesem Gerät gespeichert.
+        </p>
+
+
+        <!-- Speichern -->
+        <button type="button" id="save-settings">
+            Speichern ♡
+        </button>
+
+    </dialog>
+
+</body>
+
+</html>
